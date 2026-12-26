@@ -15,7 +15,7 @@ A bond's yield is what a buyer earns a year by paying today's price and holding 
 
 ## Caveats
 
-- **The AAA group changes.** The rating agency Fitch decides who is in it, and it has fewer members than in 2008. Part of any change in the gap comes from governments leaving it.
+- **The AAA group changes.** The rating agency Fitch decides who is in it. When a government loses its AAA rating it leaves the group, which moves the gap.
 - **"All governments" includes the AAA ones**, so the gap is smaller than the gap between, say, Italy and Germany. For single countries see [long-term interest rates](https://datahub.io/core/long-term-interest-rates).
 - **These are fitted curves, not the price of any one bond.** The ECB draws a smooth curve through the bonds that trade that day. Its figures are spot rates, for a bond repaid in one payment, so they differ a little from the yields quoted in the news.
 - **They are market yields, not what governments pay on all their debt.** Most of it was borrowed earlier, at other rates.

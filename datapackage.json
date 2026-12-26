@@ -123,7 +123,7 @@
   "views": [
     {
       "name": "ten-year",
-      "title": "The safest euro area governments now pay 3.3% to borrow for 10 years. In 2021 they paid less than nothing",
+      "title": "The safest euro area governments paid 3.6% to borrow for 10 years in September 2026, the most since 2011",
       "description": "Yield on 10-year government bonds in the euro area, each business day. For the governments rated AAA it was below zero for most of 2019 to 2021, reached 3.6% in September 2026, the highest since April 2011, and was 3.3% on 23 December 2026. For all governments together it was 3.9%.",
       "resources": [
         "yields"
@@ -392,8 +392,9 @@
               "fontSize": 13,
               "fontWeight": 600,
               "color": "#111827",
-              "align": "right",
-              "dy": 66
+              "align": "left",
+              "dx": 5,
+              "dy": 4
             },
             "encoding": {
               "x": {
@@ -593,7 +594,7 @@
                 "filter": "datum.day == datum.last"
               },
               {
-                "calculate": "utcFormat(datum.d, '%B %Y') + ': ' + format(datum.v, '.1f')",
+                "calculate": "format(datum.v, '.1f')",
                 "as": "lab"
               }
             ],
@@ -602,8 +603,9 @@
               "fontSize": 13,
               "fontWeight": 600,
               "color": "#111827",
-              "align": "right",
-              "dy": -84
+              "align": "left",
+              "dx": 5,
+              "dy": 0
             },
             "encoding": {
               "x": {
