@@ -1,0 +1,693 @@
+{
+  "name": "euro-area-yield-curve",
+  "title": "Euro Area Yield Curve, Daily",
+  "description": "In September 2026 the yield on 10-year bonds of the euro area's safest governments reached 3.6%, its highest since 2011. Euro area government bond yields from 3 months to 30 years, every business day since 2004.",
+  "keywords": [
+    "euro area yield curve",
+    "ECB yield curve",
+    "euro government bond yields",
+    "euro area 10 year bond yield",
+    "AAA euro bond yields",
+    "eurozone bond spread",
+    "European interest rates history"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "title": "DataHub's compilation is CC BY 4.0. The ECB's figures may be reused free of charge, commercially too, if the source is quoted (\"Source: ECB statistics.\") and the figures are not modified"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Central Bank: Euro area yield curves",
+      "path": "https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_area_yield_curves/html/index.en.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "maxLagDays": 14,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "yields": {
+          "key": [
+            "date",
+            "bonds"
+          ],
+          "dateField": "date",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "yields",
+      "path": "data/yields.csv",
+      "title": "Euro area government bond yields by maturity, daily",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "bonds"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Business day in the euro area."
+          },
+          {
+            "name": "bonds",
+            "type": "string",
+            "description": "Which governments' bonds the curve is drawn from: only those rated AAA (the top credit rating, from Fitch), or all euro area governments, AAA ones included."
+          },
+          {
+            "name": "yield_3_month",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 3 months from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_1_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 1 year from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_2_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 2 years from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_3_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 3 years from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_5_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 5 years from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_7_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 7 years from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_10_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 10 years from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_15_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 15 years from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_20_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 20 years from now, compounded continuously, as published by the ECB."
+          },
+          {
+            "name": "yield_30_year",
+            "type": "number",
+            "description": "Yield in percent a year on a government bond repaid in one payment 30 years from now, compounded continuously, as published by the ECB."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ten-year",
+      "title": "The safest euro area governments now pay 3.3% to borrow for 10 years. In 2021 they paid less than nothing",
+      "description": "Yield on 10-year government bonds in the euro area, each business day. For the governments rated AAA it was below zero for most of 2019 to 2021, reached 3.6% in September 2026, the highest since April 2011, and was 3.3% on 23 December 2026. For all governments together it was 3.9%.",
+      "resources": [
+        "yields"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.yield_10_year)",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "y": {
+                "datum": 0,
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.bonds == 'All governments'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.4,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1.5,
+                    6
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "All governments, %",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.bonds == 'AAA-rated governments'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1.5,
+                    6
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "AAA-rated governments, %",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.bonds == 'All governments' && datum.day == '2011-11-25'"
+              },
+              {
+                "calculate": "'All governments'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": -20,
+              "dy": -14
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1.5,
+                    6
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.bonds == 'AAA-rated governments' && datum.day == '2020-03-09'"
+              },
+              {
+                "calculate": "'AAA-rated governments'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": -14,
+              "dy": 18
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1.5,
+                    6
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.bonds == 'AAA-rated governments' && datum.day == datum.last"
+              },
+              {
+                "calculate": "format(datum.v, '.1f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dy": 30
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield on 10-year bonds, % a year",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    -1.5,
+                    6
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gap",
+      "title": "In 2012 euro governments paid 1.9 points more than the safest ones. In December 2026 it was 0.6",
+      "description": "The 10-year yield for all euro area governments minus the yield for those rated AAA. It was under 0.1 before 2008 and peaked at 1.9 percentage points in July 2012, in the euro area's debt crisis. It was 0.6 on 23 December 2026. Which governments are rated AAA changes over time.",
+      "resources": [
+        "yields"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "(datum.bonds == 'All governments' ? 1 : -1) * toNumber(datum.yield_10_year)",
+            "as": "s"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "s",
+                "as": "v"
+              },
+              {
+                "op": "min",
+                "field": "d",
+                "as": "d"
+              },
+              {
+                "op": "min",
+                "field": "last",
+                "as": "last"
+              }
+            ],
+            "groupby": [
+              "day"
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Gap, percentage points",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    2.2
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Gap, percentage points",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2012-07-23'"
+              },
+              {
+                "calculate": "'July 2012: 1.9'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 10,
+              "dy": 0
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Gap, percentage points",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    2.2
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-03-18'"
+              },
+              {
+                "calculate": "'March 2020'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Gap, percentage points",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    2.2
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "utcFormat(datum.d, '%B %Y') + ': ' + format(datum.v, '.1f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dy": -34
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Gap, percentage points",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    2.2
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
