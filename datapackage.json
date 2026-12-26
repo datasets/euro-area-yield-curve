@@ -393,7 +393,7 @@
               "fontWeight": 600,
               "color": "#111827",
               "align": "right",
-              "dy": 30
+              "dy": 66
             },
             "encoding": {
               "x": {
@@ -590,55 +590,6 @@
           {
             "transform": [
               {
-                "filter": "datum.day == '2020-03-18'"
-              },
-              {
-                "calculate": "'March 2020'",
-                "as": "lab"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "fontSize": 13,
-              "fontWeight": 600,
-              "color": "#6b7280",
-              "dy": -12
-            },
-            "encoding": {
-              "x": {
-                "field": "d",
-                "type": "temporal",
-                "axis": {
-                  "title": "",
-                  "format": "%Y",
-                  "tickCount": 6,
-                  "grid": false
-                }
-              },
-              "y": {
-                "field": "v",
-                "type": "quantitative",
-                "axis": {
-                  "title": "Gap, percentage points",
-                  "tickCount": 6
-                },
-                "scale": {
-                  "domain": [
-                    0,
-                    2.2
-                  ],
-                  "nice": false
-                }
-              },
-              "text": {
-                "field": "lab",
-                "type": "nominal"
-              }
-            }
-          },
-          {
-            "transform": [
-              {
                 "filter": "datum.day == datum.last"
               },
               {
@@ -652,7 +603,7 @@
               "fontWeight": 600,
               "color": "#111827",
               "align": "right",
-              "dy": -34
+              "dy": -84
             },
             "encoding": {
               "x": {
